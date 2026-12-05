@@ -14,6 +14,7 @@ import {
 } from '../screener/mfData';
 import { loadMfWatchlist, saveMfWatchlist } from '../screener/mfWatchlist';
 import { fetchMfHoldings } from '../screener/kiteApi';
+import { groupHoldings, holdingPosition } from '../screener/mfPortfolio';
 import MfChart from './MfChart';
 
 const TABS = [
@@ -57,50 +58,6 @@ function rupees(value, signed = false) {
   if (!Number.isFinite(value)) return '–';
   const sign = signed && value > 0 ? '+' : value < 0 ? '−' : '';
   return `${sign}₹${Math.abs(value).toLocaleString('en-IN', { maximumFractionDigits: 0 })}`;
-}
-
-const ISIN_RE = /^IN[A-Z0-9]{10}$/;
-
-/** Kite MF holdings are per folio; merge them per ISIN. */
-function groupHoldings(list) {
-  const byIsin = new Map();
-  list.forEach((h) => {
-    // Kite web keys MF holdings by `isin`; `tradingsymbol` is not always the ISIN.
-    const isin = [h?.isin, h?.tradingsymbol].map((v) => String(v || '').trim().toUpperCase()).find((v) => ISIN_RE.test(v));
-    const units = Number(h?.quantity) || 0;
-    if (!isin || units <= 0) return;
-    const row = byIsin.get(isin) || { isin, fund: h.fund || h.tradingsymbol || isin, units: 0, invested: 0, lastPrice: null, lastPriceDate: '', dayChange: null, dayChangePct: null, folios: [] };
-    row.units += units;
-    row.invested += units * (Number(h.average_price) || 0);
-    if (Number(h.last_price) > 0) {
-      row.lastPrice = Number(h.last_price);
-      row.lastPriceDate = String(h.last_price_date || '').slice(0, 10);
-    }
-    // day_change is per unit (NAV change); day_change_percentage is in percent.
-    if (h.day_change !== null && h.day_change !== undefined && Number.isFinite(Number(h.day_change))) row.dayChange = Number(h.day_change);
-    if (h.day_change_percentage !== null && h.day_change_percentage !== undefined && Number.isFinite(Number(h.day_change_percentage))) {
-      row.dayChangePct = Number(h.day_change_percentage) / 100;
-    }
-    if (h.folio) row.folios.push(h.folio);
-    byIsin.set(isin, row);
-  });
-  return byIsin;
-}
-
-/** Value at the newer of Kite's last price and the Coin NAV. */
-function holdingPosition(h, m) {
-  if (!h) return null;
-  const useNav = m?.nav && (!h.lastPrice || (m.navDate || '') >= h.lastPriceDate);
-  const price = useNav ? m.nav : h.lastPrice;
-  const value = Number.isFinite(price) ? h.units * price : null;
-  const pnl = value === null ? null : value - h.invested;
-  return {
-    ...h,
-    value,
-    pnl,
-    pnlPct: pnl !== null && h.invested > 0 ? pnl / h.invested : null,
-    dayPnl: h.dayChange === null ? null : h.units * h.dayChange,
-  };
 }
 
 // Filter values are 'all', 'g:<group>' or 'c:<group>|<label>' so they survive a category refresh.

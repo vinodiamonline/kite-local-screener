@@ -12,6 +12,7 @@ import { MAX_WATCHLISTS, watchlistScreenerId } from '../screener/watchlists';
 import { exportBackup, importBackup } from '../screener/backup';
 import { STRATEGY_VIEW_ID, SUMMIT_20 } from '../strategy/summitMomentum';
 import { MF_VIEW_ID } from '../screener/mfWatchlist';
+import { MF_REBALANCE_VIEW_ID } from '../screener/mfPortfolio';
 
 async function handleImportFile(event) {
   const file = event.target.files?.[0];
@@ -180,6 +181,16 @@ export default function ScreenerNav({
                 title="Your fund list and top returns by category"
               >
                 <span className="wl-item-name">Fund Screener</span>
+              </button>
+            </div>
+            <div className={`wl-item wl-item-fixed${activeScreenerId === MF_REBALANCE_VIEW_ID ? ' active' : ''}`}>
+              <button
+                type="button"
+                className="wl-item-main"
+                onClick={() => setActiveScreenerId(MF_REBALANCE_VIEW_ID)}
+                title="Portfolio allocation and NIFTY 50 dip based arbitrage rebalance"
+              >
+                <span className="wl-item-name">Rebalance</span>
               </button>
             </div>
           </div>

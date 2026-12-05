@@ -3970,6 +3970,143 @@ tr.w52-row-near-low > td:first-child {
   margin: 8px 0;
 }
 
+.mf-rebal-signal {
+  border: 1px solid #c7dcf7;
+  border-radius: 10px;
+  background: #f4f8ff;
+  color: #1d4f91;
+  font-size: 13px;
+  padding: 10px 14px;
+  margin-top: 8px;
+}
+
+.mf-rebal-signal.mf-rebal-sell {
+  border-color: #f5e3b3;
+  background: #fffaf0;
+  color: #7a5b00;
+}
+
+.mf-rebal-signal.mf-rebal-hold {
+  border-color: #bfe3c8;
+  background: #f3fbf5;
+  color: var(--up);
+}
+
+.mf-rebal .mf-holdings-summary {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: none;
+}
+
+.mf-rebal .mf-holdings-summary .positions-summary-item {
+  flex: 1 0 auto;
+  min-width: max-content;
+}
+
+.mf-rebal .mf-holdings-summary .positions-summary-label,
+.mf-rebal .mf-holdings-summary .positions-summary-value,
+.mf-rebal .mf-holdings-summary .mf-rebal-sub {
+  overflow: visible;
+  text-overflow: clip;
+}
+
+.mf-rebal-sub {
+  color: #8a92a3;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mf-rebal-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+
+.mf-rebal-top-main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mf-rebal-top-main .mf-rebal-signal,
+.mf-rebal-top-main .mf-holdings-summary {
+  margin: 0;
+}
+
+.mf-rebal-main {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.mf-rebal .mf-rebal-table {
+  max-height: none;
+}
+
+.mf-rebal-rule {
+  flex: 0 0 auto;
+  border: 1px solid #e2e5ef;
+  border-radius: 12px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.mf-rebal-rule .positions-table th,
+.mf-rebal-rule .positions-table td {
+  padding: 2px 8px;
+  font-size: 11px;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.mf-rebal-rule .positions-table th {
+  position: static;
+  font-size: 10px;
+}
+
+.mf-rebal-rule .mf-rebal-rule-sep {
+  border-left: 1px solid #e2e5ef;
+}
+
+.mf-rebal-arb-row td {
+  background: #fffaf0;
+}
+
+td.mf-rebal-rule-current {
+  background: #fff3ed;
+  color: #1a1f2b;
+  font-weight: 800;
+}
+
+.mf-rebal-share {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.mf-rebal-share-bar {
+  display: inline-block;
+  width: 60px;
+  height: 6px;
+  border-radius: 3px;
+  background: #eef1f6;
+  overflow: hidden;
+}
+
+.mf-rebal-share-bar > span {
+  display: block;
+  height: 100%;
+  background: #387ed1;
+}
+
 .mf-icon-btn {
   border: 0;
   background: transparent;

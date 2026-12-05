@@ -9,6 +9,8 @@ import StrategyView from './components/StrategyView';
 import { STRATEGY_VIEW_ID } from './strategy/summitMomentum';
 import MfView from './components/MfView';
 import { MF_VIEW_ID } from './screener/mfWatchlist';
+import MfRebalanceView from './components/MfRebalanceView';
+import { MF_REBALANCE_VIEW_ID } from './screener/mfPortfolio';
 import {
   BATCH_SIZE,
   TARGET_ROWS_DEFAULT,
@@ -193,7 +195,8 @@ export default function App() {
   const isDashboardView = activeScreenerId === DASHBOARD_SCREENER_ID;
   const isMfView = activeScreenerId === MF_VIEW_ID;
   const isStrategyView = activeScreenerId === STRATEGY_VIEW_ID;
-  const isFullPageView = isStrategyView || isMfView;
+  const isMfRebalanceView = activeScreenerId === MF_REBALANCE_VIEW_ID;
+  const isFullPageView = isStrategyView || isMfView || isMfRebalanceView;
   const isPositionsView = activeScreenerId === POSITIONS_SCREENER_ID;
   const isHoldingsView = activeScreenerId === HOLDINGS_SCREENER_ID;
   const isPortfolioView = isPositionsView || isHoldingsView;
@@ -895,6 +898,8 @@ export default function App() {
 
         {isMfView ? (
           <MfView embedded={embedded} />
+        ) : isMfRebalanceView ? (
+          <MfRebalanceView embedded={embedded} />
         ) : isStrategyView ? (
           <StrategyView embedded={embedded} />
         ) : isDashboardView ? (
